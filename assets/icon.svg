@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#3b82f6" rx="80"/>
+  <g transform="translate(100, 120)">
+    <path d="M156 10 C170 10, 180 20, 180 35 L180 200 C180 250, 160 280, 156 290 C152 280, 132 250, 132 200 L132 35 C132 20, 142 10, 156 10 Z" fill="white" stroke="#1e40af" stroke-width="4"/>
+    <ellipse cx="156" cy="290" rx="40" ry="30" fill="white" stroke="#1e40af" stroke-width="4"/>
+    <circle cx="145" cy="60" r="8" fill="#93c5fd"/>
+    <circle cx="167" cy="60" r="8" fill="#93c5fd"/>
+    <rect x="140" y="100" width="32" height="50" fill="#dbeafe" rx="4"/>
+  </g>
+  <text x="256" y="450" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">DentalPro</text>
+</svg>

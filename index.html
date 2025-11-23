@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Odontológico Profesional - DentalPro by HielsenSoft</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cursor-info" id="cursor-info"></div>
+
+    <!-- ================================ -->
+    <!-- PANTALLA DE LOGIN -->
+    <!-- ================================ -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">🦷</div>
+                <h1>D´JULIACA</h1>
+                <p>Clinica Dental</p>
+            </div>
+
+            <div id="alert-container"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Contraseña de Acceso</label>
+                    <input type="password" id="login-password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" autofocus>
+                </div>
+                <button type="submit" class="btn btn-login">
+                    🔐 Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- ✅ FOOTER DEL LOGIN MEJORADO -->
+            <div class="login-footer">
+                <p style="color: #6b7280; font-size: 13px; margin-bottom: 20px;">
+                    Sistema exclusivo para personal autorizado
+                </p>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+                    <p style="color: #64748b; font-size: 12px; margin: 8px 0; font-weight: 600;">
+                        Software desarrollado por:
+                    </p>
+                    <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+                                color: white; padding: 6px 16px; border-radius: 8px; 
+                                display: inline-block; margin: 10px 0; font-weight: 700; font-size: 13px; 
+                                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
+                        HielsenSoft
+                    </div>
+                    <p style="color: #64748b; font-size: 11px; margin: 8px 0;">
+                        © 2025 – Todos los derechos reservados
+                    </p>
+                    <p style="color: #9ca3af; font-size: 11px; margin: 5px 0;">
+                        Azángaro – Puno – Perú 🇵🇪
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================ -->
+    <!-- PANTALLA DE REGISTRO -->
+    <!-- ================================ -->
+    <div id="register-screen" class="login-container hidden">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">📝</div>
+                <h1>Crear Cuenta</h1>
+                <p>Registro de nuevo usuario</p>
+            </div>
+
+            <div id="alert-container-register"></div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="register-name" placeholder="Dr. Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="register-username" placeholder="Elige un nombre de usuario" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="register-role" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="administrador">Administrador</option>
+                        <option value="doctor">Doctor/a</option>
+                        <option value="asistente">Asistente</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-login">
+                    ✅ Crear Cuenta
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta? <a onclick="mostrarLogin()">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================ -->
+    <!-- APLICACIÓN PRINCIPAL -->
+    <!-- ================================ -->
+    <div id="app-container" class="hidden">
+        
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🦷</div>
+                <div class="logo-text">
+                    <h2>D´JULIACA</h2>
+                    <p>Clinica Dental</p>
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN DEL DOCTOR -->
+            <div class="doctor-profile">
+                <div class="doctor-avatar">
+                    <img src="" alt="Doctor" id="doctor-foto" style="display: none;">
+                    <div class="doctor-iniciales" id="doctor-iniciales">AQ</div>
+                </div>
+                
+                <div class="doctor-details">
+                    <div class="doctor-name" id="user-display-name">Dr. Alexander Quispe</div>
+                    <div class="doctor-specialty" id="user-display-role">Odontólogo </div>
+                </div>
+                
+                <button class="btn-logout" id="btn-cerrar-sesion">
+                    🚪 Cerrar Sesión
+                </button>
+            </div>
+
+            <!-- MENÚ DE NAVEGACIÓN -->
+            <button class="menu-item active" onclick="cambiarTab('dashboard')">
+                <span class="menu-icon">📊</span>
+                <span>Panel de Control</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('patients')">
+                <span class="menu-icon">👥</span>
+                <span>Pacientes</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('appointments')">
+                <span class="menu-icon">📅</span>
+                <span>Agenda</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('treatments')">
+                <span class="menu-icon">📋</span>
+                <span>Tratamientos</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('invoicing')">
+                <span class="menu-icon">💰</span>
+                <span>Facturación</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('backup')">
+                <span class="menu-icon">💾</span>
+                <span>Respaldo</span>
+            </button>
+            <button class="menu-item" onclick="cambiarTab('about')">
+                <span class="menu-icon">ℹ️</span>
+                <span>Acerca de</span>
+            </button>
+
+            <!-- ✅ FOOTER DEL SIDEBAR -->
+            <div style="margin-top: auto; padding: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div style="text-align: center;">
+                    <div style="font-size: 11px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">
+                        Desarrollado por
+                    </div>
+                    <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+                                color: white; padding: 5px 12px; border-radius: 6px; 
+                                display: inline-block; margin: 8px 0; font-weight: 700; font-size: 12px;">
+                        HielsenSoft
+                    </div>
+                    <div style="font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        Azángaro – Puno – Perú 🇵🇪
+                    </div>
+                    <div style="font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 8px;">
+                        © 2025 – Todos los derechos reservados
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div>
+                    <h1 id="page-title">Panel de Control</h1>
+                    <p style="color: #6b7280; font-size: 14px; margin-top: 5px;">Bienvenido al sistema odontológico</p>
+                </div>
+                <div class="top-bar-actions" id="top-bar-actions">
+                    <!-- Los botones se generarán dinámicamente -->
+                </div>
+            </div>
+
+            <!-- DASHBOARD TAB -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Total Pacientes</div>
+                                <div class="stat-value" id="total-patients">0</div>
+                                <div class="stat-change">↗ Activos</div>
+                            </div>
+                            <div class="stat-icon">👥</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Citas Hoy</div>
+                                <div class="stat-value" id="today-appointments">0</div>
+                                <div class="stat-change">📅 Programadas</div>
+                            </div>
+                            <div class="stat-icon">📅</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Tratamientos</div>
+                                <div class="stat-value" id="total-treatments">0</div>
+                                <div class="stat-change">📋 Registrados</div>
+                            </div>
+                            <div class="stat-icon">📋</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card orange">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Ingresos</div>
+                                <div class="stat-value" id="total-revenue">$0</div>
+                                <div class="stat-change">💰 Total</div>
+                            </div>
+                            <div class="stat-icon">💰</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Citas de Hoy</h3>
+                        <button class="btn btn-primary btn-small" onclick="abrirModal('appointment')">
+                            ➕ Nueva Cita
+                        </button>
+                    </div>
+                    <div id="today-appointments-list"></div>
+                </div>
+            </div>
+
+            <!-- PACIENTES TAB -->
+            <div id="patients-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Gestión de Pacientes</h3>
+                        <div class="action-buttons">
+                            <input type="text" class="search-box" id="patient-search" placeholder="Buscar paciente..." onkeyup="buscarPacientes()" style="max-width: 300px;">
+                            <button class="btn btn-primary" onclick="abrirModal('patient')">
+                                ➕ Nuevo Paciente
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>Contacto</th>
+                                <th>Edad/Sexo</th>
+                                <th>Procedencia</th>
+                                <th>Estado</th>
+                                <th>Fecha HCL</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patients-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CITAS TAB -->
+            <div id="appointments-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">📅 Agenda de Citas</h2>
+                            <p class="card-subtitle">Gestiona y organiza las citas de tus pacientes</p>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <div class="vista-buttons" style="display: flex; gap: 5px; margin-right: 15px;">
+                                <button class="btn btn-secondary btn-small vista-btn active" onclick="cambiarVistaAgenda('lista')">
+                                    📋 Lista
+                                </button>
+                                <button class="btn btn-secondary btn-small vista-btn" onclick="cambiarVistaAgenda('semana')">
+                                    📅 Semana
+                                </button>
+                                <button class="btn btn-secondary btn-small vista-btn" onclick="cambiarVistaAgenda('mes')">
+                                    🗓️ Mes
+                                </button>
+                            </div>
+                            <button class="btn btn-success" onclick="abrirModalCita()">
+                                ➕ Nueva Cita
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paciente</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Motivo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointments-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRATAMIENTOS TAB -->
+            <div id="treatments-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">🦷 Historial de Tratamientos</h2>
+                            <p class="card-subtitle">Registro detallado de tratamientos realizados</p>
+                        </div>
+                        <button class="btn btn-success" onclick="abrirModalTratamiento()">
+                            ➕ Nuevo Tratamiento
+                        </button>
+                    </div>
+
+                    <div class="card-body">
+                        <div id="treatments-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FACTURACIÓN TAB -->
+            <div id="invoicing-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Facturación y Pagos</h3>
+                        <button class="btn btn-primary" onclick="abrirModal('invoice')">
+                            ➕ Nueva Factura
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PACIENTE</th>
+                                <th>FECHA</th>
+                                <th>CONCEPTO</th>
+                                <th>MONTO</th>
+                                <th>PAGADO</th>
+                                <th>SALDO</th>
+                                <th>ESTADO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RESPALDO TAB -->
+            <div id="backup-tab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Respaldo y Restauración de Datos</h3>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div style="padding: 30px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 15px;">
+                            <h3 style="margin-bottom: 15px; color: #1e40af;">📥 Exportar Datos</h3>
+                            <p style="color: #6b7280; margin-bottom: 20px;">Descarga una copia de seguridad de todos tus datos en formato JSON.</p>
+                            <button class="btn btn-primary" onclick="exportarDatos()">
+                                📥 Exportar Ahora
+                            </button>
+                        </div>
+
+                        <div style="padding: 30px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 15px;">
+                            <h3 style="margin-bottom: 15px; color: #059669;">📤 Importar Datos</h3>
+                            <p style="color: #6b7280; margin-bottom: 20px;">Restaura tus datos desde un archivo de respaldo previo.</p>
+                            <input type="file" id="import-file" accept=".json" style="margin-bottom: 15px;">
+                            <button class="btn btn-success" onclick="importarDatos()">
+                                📤 Importar Archivo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ✅ ACERCA DE TAB - NUEVA SECCIÓN -->
+            <div id="about-tab" class="tab-content">
+                <div class="card" style="max-width: 900px; margin: 0 auto;">
+                    <div class="card-header">
+                        <h3 class="card-title">Acerca de D´JULIACA</h3>
+                    </div>
+                    <div style="padding: 50px 40px; text-align: center;">
+                        <!-- Logo del Sistema -->
+                        <div style="font-size: 72px; margin-bottom: 20px;">🦷</div>
+                        <h2 style="color: #1e293b; margin-bottom: 10px; font-size: 32px; font-weight: 800;">
+                            D´JULIACA
+                        </h2>
+                        <p style="color: #64748b; margin-bottom: 40px; font-size: 16px;">
+                            Sistema Profesional de Gestión Odontológica
+                        </p>
+                        
+                        <!-- Información del Desarrollador -->
+                        <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); 
+                                    padding: 40px; border-radius: 20px; margin: 30px 0; 
+                                    border-left: 6px solid #3b82f6; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <div style="font-size: 14px; color: #64748b; margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                                Software desarrollado por:
+                            </div>
+                            <div style="font-size: 24px; font-weight: 800; color: #1e293b; margin-bottom: 15px;">
+                                Alexander Hielsen Quispe Quispe
+                            </div>
+                            
+                            <!-- Logo HielsenSoft -->
+                            <div style="margin: 20px 0;">
+                                <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+                                            color: white; padding: 12px 30px; border-radius: 12px; 
+                                            display: inline-block; font-weight: 800; font-size: 20px; 
+                                            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4); 
+                                            letter-spacing: 1px;">
+                                    💻 HielsenSoft
+                                </div>
+                            </div>
+                            
+                            <div style="color: #64748b; font-size: 15px; margin-top: 20px;">
+                                📍 Azángaro – Puno – Perú 🇵🇪
+                            </div>
+                            <div style="color: #3b82f6; font-size: 13px; margin-top: 10px; font-weight: 600;">
+                                © 2025 – Todos los derechos reservados
+                            </div>
+                        </div>
+                        
+                        <!-- Características del Sistema -->
+                        <div style="background: white; padding: 35px; border-radius: 20px; 
+                                    border: 2px solid #e2e8f0; margin: 30px 0;">
+                            <h4 style="color: #1e293b; margin-bottom: 25px; font-size: 20px; font-weight: 700;">
+                                📋 Características del Sistema
+                            </h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+                                        gap: 20px; text-align: left;">
+                                <div style="padding: 15px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); 
+                                            border-radius: 12px; border-left: 4px solid #3b82f6;">
+                                    <div style="font-weight: 700; color: #1e293b; font-size: 15px; margin-bottom: 5px;">
+                                        ✓ Gestión de Pacientes
+                                    </div>
+                                    <div style="font-size: 12px; color: #64748b;">
+                                        Historias clínicas completas con odontogramas
+                                    </div>
+                                </div>
+                                <div style="padding: 15px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); 
+                                            border-radius: 12px; border-left: 4px solid #10b981;">
+                                    <div style="font-weight: 700; color: #1e293b; font-size: 15px; margin-bottom: 5px;">
+                                        ✓ Agenda de Citas
+                                    </div>
+                                    <div style="font-size: 12px; color: #64748b;">
+                                        Vistas: Lista, Semanal, Mensual
+                                    </div>
+                                </div>
+                                <div style="padding: 15px; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); 
+                                            border-radius: 12px; border-left: 4px solid #f59e0b;">
+                                    <div style="font-weight: 700; color: #1e293b; font-size: 15px; margin-bottom: 5px;">
+                                        ✓ Tratamientos
+                                    </div>
+                                    <div style="font-size: 12px; color: #64748b;">
+                                        Control de pagos y saldos pendientes
+                                    </div>
+                                </div>
+                                <div style="padding: 15px; background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); 
+                                            border-radius: 12px; border-left: 4px solid #ec4899;">
+                                    <div style="font-weight: 700; color: #1e293b; font-size: 15px; margin-bottom: 5px;">
+                                        ✓ Facturación
+                                    </div>
+                                    <div style="font-size: 12px; color: #64748b;">
+                                        Integrada automáticamente con tratamientos
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Información de Versión -->
+                        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e5e7eb;">
+                            <div style="display: inline-block; background: #f8fafc; padding: 12px 24px; 
+                                        border-radius: 10px; border: 2px solid #e2e8f0; margin-bottom: 15px;">
+                                <span style="color: #64748b; font-size: 12px; font-weight: 600;">
+                                    VERSIÓN 1.0.0 | NOVIEMBRE 2025
+                                </span>
+                            </div>
+                            <p style="color: #9ca3af; font-size: 11px; margin: 10px 0;">
+                                D´JULIACA es un software desarrollado con tecnologías web modernas<br>
+                                HTML5 • CSS3 • JavaScript • LocalStorage
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GENERAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Título del Modal</h2>
+                <button class="modal-close" onclick="cerrarModal()">✕</button>
+            </div>
+            
+            <form id="modal-form" onsubmit="guardarFormulario(event)">
+                <div class="modal-body">
+                    <div id="form-fields" class="form-grid">
+                        <!-- Los campos se insertarán aquí dinámicamente -->
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="cerrarModal()">
+                        ✕ Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel de Historial Flotante -->
+    <button class="history-btn" id="history-toggle" onclick="toggleHistory()">📜</button>
+    <div class="history-panel" id="history-panel">
+        <div class="history-header">
+            <h3>📜 Historial</h3>
+            <button class="close-btn" onclick="toggleHistory()" style="width: 30px; height: 30px; font-size: 18px;">×</button>
+        </div>
+        <div class="history-content" id="history-content">
+            <p style="text-align: center; color: #6b7280; padding: 20px;">No hay acciones registradas</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="login.js"></script>
+    <script src="pacientes.js"></script>
+    <script src="citas.js"></script>
+    <script src="tratamientos.js"></script>
+    <script src="facturacion.js"></script>
+    <script src="odontograma.js"></script>
+    <script src="archivos-paciente.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
